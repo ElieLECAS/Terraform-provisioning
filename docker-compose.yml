@@ -1,0 +1,21 @@
+services:
+  terraform:
+    build: .
+    container_name: terraform-container
+    working_dir: /workspace/mission-datacorp
+    volumes:
+      - .:/workspace
+      - terraform-data:/root/.terraform
+      # Partager le répertoire Azure CLI de Windows avec le container (si vous êtes déjà connecté)
+      - azure-cli-data:/root/.azure
+    environment:
+      - TF_IN_AUTOMATION=true
+      # Utiliser Azure CLI pour l'authentification (pas besoin de Service Principal)
+      - ARM_USE_AZURECLI=true
+    entrypoint: ["/bin/sh"]
+    stdin_open: true
+    tty: true
+
+volumes:
+  terraform-data:
+  azure-cli-data:

@@ -1,0 +1,14 @@
+# Fichiers de secrets
+.env
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Fichiers temporaires
+*.log
+.DS_Store
